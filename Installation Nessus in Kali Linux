@@ -1,0 +1,32 @@
+Proses Instalasi Nessus di Kali Linux
+
+Update Repository dan Jalankan perintah :
+- sudo apt update
+
+Download Paket Nessus melalui halaman resmi Tenable:
+- via wget:
+   wget https://downloads.nessus.org/nessus3dl.php?file=Nessus-10.8.3-debian10_amd64.deb -O nessus.deb
+
+Install file setup atau repository Nessus :
+- sudo dpkg -i nessus.deb 
+
+Jika ada dependency error jalankan command line :
+- sudo apt --fix-broken install
+
+Start dan Enable Service Nessus setelah di extract dan di install
+- sudo systemctl start nessusd
+Kemudian jalankan
+- sudo systemctl enable nessusd
+
+Akses Nessus via Browser
+- https://localhost:8834/
+
+Pilih Mode :
+- Nessus Essential
+- Masukkan activation code dari registrasi email
+
+Kemudian untuk konfigurasi awal :
+- Buat username dan Password
+-
+Lalu verifikasi service Nessus sudah berjalan atau belum, dengan command line :
+- sudo systemctl status nessusd
